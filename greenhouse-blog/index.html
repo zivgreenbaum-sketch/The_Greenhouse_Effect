@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Greenhouse Effect Official Site</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/confetti-js@0.0.18/dist/index.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+
+<!-- LIVE WALLPAPER BACKGROUND -->
+<div class="live-wallpaper" id="liveWallpaper"></div>
+
+<div class="progress"></div>
+
+<div class="top-bar">
+  <h1>The Climate Explorer</h1>
+</div>
+
+<header class="hero">
+  <div class="glow"></div>
+  <h2>The Greenhouse Effect Breaked Down and Explained</h2>
+  <p>Get a better understanding of how greenhouse gases trap heat in our atmosphere. <em>Watch the animated particles in the background - they represent CO₂ and other greenhouse gases!</em></p>
+  <button class="hero-btn" onclick="scrollToSection('meter')">Try the CO₂ meter</button>
+</header>
+
+<nav>
+  <a href="#intro">Intro</a>
+  <a href="#science">Science</a>
+  <a href="#history">History</a>
+  <a href="#meter">Meter</a>
+  <a href="#facts">Facts</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#videos">Videos</a>
+  <a href="#carbon">Calculator</a>
+  <a href="#activities">Tasks</a>
+  <a href="#simulation">Simulation</a>
+  <a href="#temperature">Temperature</a>
+  <a href="#emissions">Emissions</a>
+  <a href="#timeline">Timeline</a>
+  <a href="#impact">Impact</a>
+  <a href="#solution">Solutions</a>
+</nav>
+
+<main>
+
+<section id="intro" class="card reveal">
+  <h2>What is the Greenhouse Effect?</h2>
+  <p>
+    Greenhouse gases act like an invisible blanket, trapping Earth’s warmth and making life possible.
+    Click the tiles below to explore the mechanics and why this balance matters.
+  </p>
+  <div class="slide-row">
+    <div class="interactive-slide" data-slide-id="intro-1">
+      <div class="slide-main">
+        <h3>Earth’s Blanket</h3>
+        <p>CO₂, methane, and water vapor trap heat and keep the planet warm.</p>
+        <button class="slide-action">Dive deeper ↪</button>
+      </div>
+      <div class="slide-detail">
+        <p>Without this natural blanket, Earth would be around -18°C and much less habitable.</p>
+        <button class="slide-action">Back ←</button>
+      </div>
+    </div>
+    <div class="interactive-slide" data-slide-id="intro-2">
+      <div class="slide-main">
+        <h3>Balance Is Everything</h3>
+        <p>A healthy greenhouse effect is good. Human emissions are making the blanket thicker.</p>
+        <button class="slide-action">Why this matters →</button>
+      </div>
+      <div class="slide-detail">
+        <p>Burning fossil fuels adds extra gases, trapping more heat and driving climate change.</p>
+        <button class="slide-action">Back ←</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="science" class="card reveal">
+  <h2>How it works</h2>
+  <p>
+    Sunlight enters Earth’s atmosphere and warms the surface.
+    The Earth then releases heat, but gases like CO₂, methane, and water vapor trap some of it.
+  </p>
+  <p>
+    This trapped heat acts like a blanket around the planet.
+  </p>
+  <div class="slide-row">
+    <div class="interactive-slide" data-slide-id="science-1">
+      <div class="slide-main">
+        <h3>Solar Energy</h3>
+        <p>The sun powers everything, but the atmosphere decides how much heat stays.</p>
+        <button class="slide-action">Expand →</button>
+      </div>
+      <div class="slide-detail">
+        <p>The atmosphere lets sunlight in easily but slows the escape of heat, trapping energy like a greenhouse.</p>
+        <button class="slide-action">Back ←</button>
+      </div>
+    </div>
+    <div class="interactive-slide" data-slide-id="science-2">
+      <div class="slide-main">
+        <h3>Heat Trapping</h3>
+        <p>Heat rays reflect from Earth and can bounce back into space or get trapped.</p>
+        <button class="slide-action">Learn more →</button>
+      </div>
+      <div class="slide-detail">
+        <p>Greenhouse gases absorb infrared radiation, then re-emit it, which warms the atmosphere and surface.</p>
+        <button class="slide-action">Back ←</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="history" class="card reveal cosmic-card">
+  <h2>🪐 A Cosmic Lesson: Mars & Venus</h2>
+  <div class="history-content">
+    <p>
+      In the 1960s and 1970s, observations of Mars and Venus showed that planets that seemed much like our Earth could have frightfully different atmospheres. The Greenhouse effect made Venus a furnace, while lack of atmosphere had locked Mars in a deep freeze. When this happened, there was visible evidence that climate can be delicately balanced, so that a planet's state could flip from a livable state to a deadly one.
+    </p>
+    <p>
+      Mars seemed much like Earth, although its atmosphere was far colder and drier. Venus is even more Earth-like, a steam bath under perpetual clouds. Some scientists believe that the atmosphere was largely carbon dioxide gas, but even so, abundant life was not ruled out.
+    </p>
+    <p>
+      By the mid 1950s, scientists knew that the atmosphere of Mars was unbreathable. In 1958, Venus radio observations published in 1958 showed hot temperatures up to 600°K. Rupert Wildt predicted that the greenhouse effect could raise the surface temperature above the boiling point of water.
+    </p>
+    <div class="history-callout">
+      <strong>💡 The Insight:</strong> Our sister planets taught us that small changes in atmospheric composition can lead to dramatically different climates. Earth's greenhouse effect is real—and fragile.
+    </div>
+  </div>
+</section>
+<section id="meter" class="card reveal">
+  <h2>Interactive CO₂ meter</h2>
+  <p>Drag the slider to compare pre-industrial levels and today’s emissions.</p>
+  <div class="meter-card">
+    <div class="meter-track"><div class="meter-fill"></div></div>
+    <div class="meter-values">
+      <span>280 ppm</span>
+      <span>420 ppm</span>
+    </div>
+    <input id="co2-slider" type="range" min="280" max="420" value="420" step="5" />
+    <div class="meter-stats">
+      <div><strong id="co2-value">420</strong> ppm</div>
+      <div id="warming-text">Estimated warming ~1.5°C</div>
+    </div>
+  </div>
+</section>
+
+<section id="facts" class="card reveal">
+  <h2>Quick climate facts</h2>
+  <div class="info-grid">
+    <div class="fact-card">
+      <div class="stat-value" data-target="1">1</div>
+      <p>Average global temp rise</p>
+    </div>
+    <div class="fact-card">
+      <div class="stat-value" data-target="420">420</div>
+      <p>CO₂ ppm today</p>
+    </div>
+    <div class="fact-card">
+      <div class="stat-value" data-target="50">50</div>
+      <p>More extreme weather events</p>
+    </div>
+  </div>
+</section>
+
+<section id="quiz" class="card reveal">
+  <h2>The Climate Quiz</h2>
+  <p>Test your climate knowledge with multiple questions and unlock deeper greenhouse effect insights.</p>
+  <div class="quiz-card">
+    <div class="quiz-question" id="quiz-question"></div>
+    <div class="quiz-options" id="quiz-options"></div>
+    <div class="quiz-response" id="quiz-response">Choose an answer to see why.</div>
+    <button class="quiz-reset" id="quiz-reset">Next question</button>
+    <div class="quiz-progress" id="quiz-progress"></div>
+  </div>
+</section>
+
+<section id="videos" class="card reveal">
+  <h2>📺 Featured Videos</h2>
+  <p>Watch expert explanations about the greenhouse effect and climate science.</p>
+  <div class="videos-grid">
+    <div class="video-container">
+      <iframe width="100%" height="315" src="https://www.youtube.com/embed/SN5-DnOHQmE" title="YouTube video 1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 10px; border: 1px solid rgba(255, 68, 68, 0.3);"></iframe>
+    </div>
+    <div class="video-container">
+      <iframe width="100%" height="315" src="https://www.youtube.com/embed/G-n25ZrGnYk" title="YouTube video 2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 10px; border: 1px solid rgba(255, 68, 68, 0.3);"></iframe>
+    </div>
+  </div>
+</section>
+
+<section id="carbon" class="card reveal">
+  <h2>♻️ Carbon Footprint Calculator</h2>
+  <p>Estimate your personal carbon impact and see how your choices affect the planet.</p>
+  <div class="calculator-card">
+    <div class="calc-input-group">
+      <label>Monthly electricity usage (kWh):</label>
+      <input type="number" id="electricity" min="0" max="500" value="100" class="calc-input" />
+      <span id="electricity-display">100 kWh</span>
+    </div>
+    <div class="calc-input-group">
+      <label>Drive car (miles/month):</label>
+      <input type="number" id="driving" min="0" max="2000" value="500" class="calc-input" />
+      <span id="driving-display">500 miles</span>
+    </div>
+    <div class="calc-input-group">
+      <label>Flights (hours/year):</label>
+      <input type="number" id="flights" min="0" max="100" value="10" class="calc-input" />
+      <span id="flights-display">10 hours</span>
+    </div>
+    <div class="calc-input-group">
+      <label>Meat meals (per week):</label>
+      <input type="number" id="meat" min="0" max="21" value="5" class="calc-input" />
+      <span id="meat-display">5 meals</span>
+    </div>
+    <div class="calc-result">
+      <div class="result-label">Your Annual CO₂ Footprint:</div>
+      <div class="result-value" id="carbon-result">4.2</div>
+      <div class="result-unit">metric tons/year</div>
+      <div class="result-comparison">🌍 Average American: 16 tons | 🌱 Target: 2.3 tons</div>
+      <button class="reduction-btn" onclick="showReductions()">💡 How to reduce</button>
+    </div>
+  </div>
+</section>
+
+<section id="activities" class="card reveal">
+  <h2>🎯 Climate Tasks</h2>
+  <p>Complete these tasks and track your progress toward a greener lifestyle!</p>
+  <div class="challenges-grid">
+    <div class="challenge-card" data-challenge="challenge-1">
+      <div class="challenge-icon">🚴</div>
+      <div class="challenge-title">Bike Day</div>
+      <div class="challenge-desc">Bike or walk instead of driving</div>
+      <button class="challenge-btn" onclick="completeChallenge(this)">✓ Complete</button>
+    </div>
+    <div class="challenge-card" data-challenge="challenge-2">
+      <div class="challenge-icon">🥗</div>
+      <div class="challenge-title">Meat-Free Day</div>
+      <div class="challenge-desc">Go vegetarian for 24 hours</div>
+      <button class="challenge-btn" onclick="completeChallenge(this)">✓ Complete</button>
+    </div>
+    <div class="challenge-card" data-challenge="challenge-3">
+      <div class="challenge-icon">💡</div>
+      <div class="challenge-title">Energy Saver</div>
+      <div class="challenge-desc">Turn off lights for 1 hour</div>
+      <button class="challenge-btn" onclick="completeChallenge(this)">✓ Complete</button>
+    </div>
+    <div class="challenge-card" data-challenge="challenge-4">
+      <div class="challenge-icon">🌱</div>
+      <div class="challenge-title">Plant a Tree</div>
+      <div class="challenge-desc">Plant or commit to planting</div>
+      <button class="challenge-btn" onclick="completeChallenge(this)">✓ Complete</button>
+    </div>
+    <div class="challenge-card" data-challenge="challenge-5">
+      <div class="challenge-icon">♻️</div>
+      <div class="challenge-title">Reduce Plastic</div>
+      <div class="challenge-desc">Go plastic-free for 1 day</div>
+      <button class="challenge-btn" onclick="completeChallenge(this)">✓ Complete</button>
+    </div>
+    <div class="challenge-card" data-challenge="challenge-6">
+      <div class="challenge-icon">📚</div>
+      <div class="challenge-title">Educate Others</div>
+      <div class="challenge-desc">Share climate facts with friends</div>
+      <button class="challenge-btn" onclick="completeChallenge(this)">✓ Complete</button>
+    </div>
+  </div>
+  <div class="achievement-tracker">
+    <div class="achievement-label">Tasks Completed:</div>
+    <div class="achievement-count"><span id="activities-completed">0</span>/6</div>
+    <div class="achievement-bar">
+      <div class="achievement-fill" id="achievement-fill"></div>
+    </div>
+  </div>
+</section>
+
+<section id="simulation" class="card reveal">
+  <h2>🌍 3D Greenhouse Effect Simulator</h2>
+  <p>Adjust the CO₂ level to see how it affects Earth's temperature. Watch the heat rays get trapped!</p>
+    <div class="simulation-container">
+      <div class="world-map" aria-hidden="true">
+        <canvas id="globeCanvas"></canvas>
+      </div>
+      <div class="simulation-controls">
+        <div class="sim-control-group">
+          <label>CO₂ Level</label>
+          <input type="range" id="co2-simulation" min="0" max="100" value="50" class="sim-slider" />
+          <span id="co2-level-display">50%</span>
+        </div>
+        <div class="sim-stats">
+          <div class="stat-item">
+            <div class="stat-icon">🌡️</div>
+            <div class="stat-text">
+              <div class="stat-label">Temperature</div>
+              <div class="stat-value" id="sim-temp">+1.1°C</div>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">☀️</div>
+            <div class="stat-text">
+              <div class="stat-label">Heat Trapped</div>
+              <div class="stat-value" id="sim-trapped">28%</div>
+            </div>
+          </div>
+        </div>
+        <div class="sim-info">
+          <p id="sim-message">🟢 CO₂ level is moderate. Earth's climate is warming.</p>
+        </div>
+      </div>
+</section>
+
+<section id="temperature" class="card reveal">
+  <h2>Global Temperature Rise 🔥</h2>
+  <p>Watch how Earth's temperature has risen since pre-industrial times.</p>
+  <div class="temp-gauge-container">
+    <div class="temp-gauge">
+      <div class="gauge-label cold">-5°C</div>
+      <div class="gauge-fill" id="gauge-fill"></div>
+      <div class="gauge-label hot">+5°C</div>
+    </div>
+    <div class="temp-stats">
+      <div class="temp-reading"><strong id="current-temp">+1.1</strong>°C above pre-industrial</div>
+      <div class="temp-bar-outer">
+        <div class="temp-bar-inner" id="temp-bar"></div>
+      </div>
+      <p style="color: #ff6b9d; font-size: 0.9rem; margin-top: 10px; text-shadow: 0 0 6px rgba(255, 107, 157, 0.2);">⚠️ Each 0.1°C brings more extreme weather</p>
+    </div>
+  </div>
+</section>
+
+<section id="emissions" class="card reveal">
+  <h2>Where Do Emissions Come From? 🏭</h2>
+  <p>Click each sector to see its contribution to global greenhouse gases.</p>
+  <div class="emissions-grid">
+    <div class="emission-source" data-sector="energy" data-percentage="73">
+      <div class="emission-icon">⚡</div>
+      <div class="emission-name">Energy</div>
+      <div class="emission-bar"><div class="emission-fill" style="width: 0%"></div></div>
+      <div class="emission-percentage">73%</div>
+    </div>
+    <div class="emission-source" data-sector="agriculture" data-percentage="18">
+      <div class="emission-icon">🌾</div>
+      <div class="emission-name">Agriculture</div>
+      <div class="emission-bar"><div class="emission-fill" style="width: 0%"></div></div>
+      <div class="emission-percentage">18%</div>
+    </div>
+    <div class="emission-source" data-sector="industry" data-percentage="5">
+      <div class="emission-icon">🏗️</div>
+      <div class="emission-name">Industry</div>
+      <div class="emission-bar"><div class="emission-fill" style="width: 0%"></div></div>
+      <div class="emission-percentage">5%</div>
+    </div>
+    <div class="emission-source" data-sector="waste" data-percentage="4">
+      <div class="emission-icon">🗑️</div>
+      <div class="emission-name">Waste</div>
+      <div class="emission-bar"><div class="emission-fill" style="width: 0%"></div></div>
+      <div class="emission-percentage">4%</div>
+    </div>
+  </div>
+  <div class="emission-details" id="emission-details" style="margin-top: 20px; padding: 14px; background: rgba(0, 212, 255, 0.08); border: 1px solid rgba(0, 212, 255, 0.2); border-radius: 8px; color: #b8beff; display: none;">
+    <p id="emission-detail-text"></p>
+  </div>
+</section>
+
+<section id="timeline" class="card reveal">
+  <h2>CO₂ Timeline: The Last 150 Years 📈</h2>
+  <p>See how atmospheric CO₂ has accelerated over time.</p>
+  <div class="timeline-container">
+    <div class="timeline-bar">
+      <div class="timeline-progress" id="timeline-progress"></div>
+    </div>
+    <div class="timeline-labels">
+      <span>1870</span>
+      <span>1920</span>
+      <span>1970</span>
+      <span>2025</span>
+    </div>
+    <div class="timeline-events">
+      <div class="timeline-event" style="left: 0%;">
+        <div class="event-dot"></div>
+        <div class="event-label">290 ppm</div>
+      </div>
+      <div class="timeline-event" style="left: 33%;">
+        <div class="event-dot"></div>
+        <div class="event-label">303 ppm</div>
+      </div>
+      <div class="timeline-event" style="left: 66%;">
+        <div class="event-dot"></div>
+        <div class="event-label">326 ppm</div>
+      </div>
+      <div class="timeline-event" style="left: 100%;">
+        <div class="event-dot"></div>
+        <div class="event-label">425 ppm</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="layers" class="card reveal">
+  <h2>Atmospheric Layers</h2>
+  <ul>
+    <li><b>Troposphere:</b> where weather happens</li>
+    <li><b>Stratosphere:</b> contains ozone layer</li>
+    <li><b>Greenhouse gases:</b> trap outgoing heat</li>
+  </ul>
+</section>
+
+<section id="impact" class="card reveal">
+  <h2>What’s changing now?</h2>
+  <p>
+    Humans are increasing greenhouse gases faster than nature can balance.
+  </p>
+  <ul>
+    <li>Global warming</li>
+    <li>Melting ice sheets in Greenland & Antarctica</li>
+    <li>Stronger hurricanes and wildfires</li>
+    <li>Ocean temperature rise</li>
+  </ul>
+</section>
+
+<section id="solution" class="card reveal">
+  <h2>What can we do?</h2>
+  <div class="action-grid">
+    <div class="action-card"><span>☀️</span><p>Switch to renewable energy</p></div>
+    <div class="action-card"><span>🚲</span><p>Reduce car emissions</p></div>
+    <div class="action-card"><span>🥦</span><p>Eat less carbon-heavy food</p></div>
+    <div class="action-card"><span>🌲</span><p>Plant forests that absorb CO₂</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>The Climate Explorer • By Ziv Grinbaum, Josiah Brown and Alexander Jean Baptiste</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
